@@ -4,16 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="GameVerse helps you discover free-to-play video games by genre.">
-    <title>GameVerse | Find Your Next Game</title>
+    <meta name="description" content="Discover free-to-play video games with GameVerse. Search games and browse by genre.">
+    <title>GameVerse | Video Game Explorer</title>
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
 </head>
 <body>
+
     <header class="site-header">
-        <a class="logo" href="#">GameVerse</a>
+        <a class="logo" href="#home">GameVerse</a>
 
         <nav aria-label="Main navigation">
+            <a href="#home">Home</a>
             <a href="#games">Games</a>
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
@@ -21,45 +23,61 @@
     </header>
 
     <main>
-        <section class="hero" id="about">
-            <p class="eyebrow">YOUR NEXT ADVENTURE STARTS HERE</p>
-            <h1>Find a game worth playing.</h1>
-            <p>Explore free-to-play games and find something new.</p>
-            <a class="hero-link" href="#games">Explore games</a>
+        <section class="hero" id="home">
+            <p class="eyebrow">YOUR GAME DISCOVERY PAGE</p>
+            <h1>Find your next favorite game.</h1>
+            <p>Explore free-to-play games and discover something new.</p>
+            <a class="main-link" href="#games">Explore Games</a>
         </section>
 
         <section class="games-section" id="games">
             <div class="section-heading">
                 <div>
-                    <p class="eyebrow">THE GAME LIBRARY</p>
-                    <h2>Browse games</h2>
+                    <p class="eyebrow">EXPLORE THE LIBRARY</p>
+                    <h2>Browse Games</h2>
                 </div>
-                <p id="game-count" aria-live="polite"></p>
+                <p id="game-count">Loading games...</p>
             </div>
 
-            <label class="search-label" for="search-input">Search games</label>
+            <label for="search-input">Search by game title</label>
             <input
                 type="search"
                 id="search-input"
-                placeholder="Search by game title..."
+                placeholder="Type a game name..."
+                autocomplete="off"
             >
 
-            <div class="genre-list" aria-label="Filter games by genre">
-                <button class="genre-button active" data-genre="all">All</button>
-                <button class="genre-button" data-genre="mmorpg">MMORPG</button>
-                <button class="genre-button" data-genre="shooter">Shooter</button>
-                <button class="genre-button" data-genre="strategy">Strategy</button>
-                <button class="genre-button" data-genre="racing">Racing</button>
-                <button class="genre-button" data-genre="sports">Sports</button>
-                <button class="genre-button" data-genre="fighting">Fighting</button>
-                <button class="genre-button" data-genre="horror">Horror</button>
+            <h3 class="filter-heading">Choose a genre</h3>
+
+            <div class="genre-list">
+                <button type="button" class="genre-button active" data-genre="all">All</button>
+                <button type="button" class="genre-button" data-genre="mmorpg">MMORPG</button>
+                <button type="button" class="genre-button" data-genre="shooter">Shooter</button>
+                <button type="button" class="genre-button" data-genre="strategy">Strategy</button>
+                <button type="button" class="genre-button" data-genre="racing">Racing</button>
+                <button type="button" class="genre-button" data-genre="sports">Sports</button>
+                <button type="button" class="genre-button" data-genre="fighting">Fighting</button>
+                <button type="button" class="genre-button" data-genre="horror">Horror</button>
             </div>
 
-            <p id="status-message" class="status-message" role="status">
-                Loading games...
-            </p>
+            <div class="status-area">
+                <p id="status-message" role="status" aria-live="polite">
+                    Loading games from the game database...
+                </p>
+                <button type="button" id="retry-button" hidden>Try Again</button>
+            </div>
 
             <div id="game-list" class="game-grid"></div>
+        </section>
+
+        <section class="about-section" id="about">
+            <p class="eyebrow">ABOUT THE PROJECT</p>
+            <h2>What is GameVerse?</h2>
+            <p>
+                GameVerse is a small game discovery website made for players
+                who want to find something new. Browse different genres,
+                search for titles, and visit the game's official page.
+            </p>
         </section>
 
         <section class="contact-section" id="contact">
@@ -77,17 +95,21 @@
                 <label for="message">Message</label>
                 <textarea id="message" name="message" rows="4" required minlength="10"></textarea>
 
-                <button type="submit">Send message</button>
-                <p id="form-message" role="status"></p>
+                <button type="submit">Send Message</button>
+                <p id="form-message" role="status" aria-live="polite"></p>
             </form>
         </section>
     </main>
 
     <footer>
         <p>GameVerse &copy; 2026</p>
-        <p>Game information provided by
-            <a href="https://www.freetogame.com/" target="_blank" rel="noopener noreferrer">FreeToGame</a>.
+        <p>
+            Game information provided by
+            <a href="https://www.freetogame.com/" target="_blank" rel="noopener noreferrer">
+                FreeToGame
+            </a>.
         </p>
     </footer>
+
 </body>
 </html>

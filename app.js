@@ -1,63 +1,83 @@
 
-const API_URL = "https://www.freetogame.com/api/games?platform=all&sort-by=popularity";
+const API_BASE = "https://www.freetogame.com/api/games";
 
 const gameList = document.getElementById("game-list");
-const statusMessage = document.getElementById("status-message");
 const gameCount = document.getElementById("game-count");
+const statusMessage = document.getElementById("status-message");
 const searchInput = document.getElementById("search-input");
 const genreButtons = document.querySelectorAll(".genre-button");
+const retryButton = document.getElementById("retry-button");
 
 let games = [];
 let selectedGenre = "all";
+let requestNumber = 0;
 
-// Get game information from the FreeToGame API.
+// Get games from the FreeToGame API.
 async function loadGames(genre = "all") {
+    const currentRequest = ++requestNumber;
+
     statusMessage.textContent = "Loading games...";
-    gameList.replaceChildren();
     gameCount.textContent = "";
+    retryButton.hidden = true;
+    gameList.replaceChildren();
+
+    const url = genre === "all"
+        ? `${API_BASE}?platform=all&sort-by=popularity`
+        : `${API_BASE}?category=${encodeURIComponent(genre)}&sort-by=popularity`;
 
     try {
-        let url = API_URL;
-
-        if (genre !== "all") {
-            url = `https://www.freetogame.com/api/games?category=${encodeURIComponent(genre)}&sort-by=popularity`;
-        }
-
         const response = await fetch(url);
 
         if (!response.ok) {
-            throw new Error(`The API returned an error: ${response.status}`);
+            throw new Error(`Server response: ${response.status}`);
         }
 
         const data = await response.json();
 
         if (!Array.isArray(data)) {
-            throw new Error("The API returned an unexpected response.");
+            throw new Error("The game information was not in the expected format.");
+        }
+
+        // Ignore an older request if the visitor has selected another genre.
+        if (currentRequest !== requestNumber) {
+            return;
         }
 
         games = data;
         displayGames();
+
     } catch (error) {
-        console.error("Could not load games:", error);
-        statusMessage.textContent =
-            "Games could not be loaded. Please try again later.";
+        if (currentRequest !== requestNumber) {
+            return;
+        }
+
+        console.error("GameVerse API error:", error);
+
+        games = [];
+        gameList.replaceChildren();
         gameCount.textContent = "";
+        statusMessage.textContent =
+            "We couldn't load the games. Check your internet connection or try again.";
+        retryButton.hidden = false;
     }
 }
 
-// Create and display game cards.
+// Display games and apply the search.
 function displayGames() {
     const searchText = searchInput.value.trim().toLowerCase();
 
     const filteredGames = games.filter((game) => {
-        return game.title.toLowerCase().includes(searchText);
+        const title = (game.title || "").toLowerCase();
+        return title.includes(searchText);
     });
 
     gameList.replaceChildren();
-    gameCount.textContent = `${filteredGames.length} games found`;
+
+    gameCount.textContent =
+        `${filteredGames.length} game${filteredGames.length === 1 ? "" : "s"} found`;
 
     if (filteredGames.length === 0) {
-        statusMessage.textContent = "No games matched your search.";
+        statusMessage.textContent = "No games found. Try another search.";
         return;
     }
 
@@ -70,15 +90,21 @@ function displayGames() {
         card.className = "game-card";
 
         const image = document.createElement("img");
-        image.src = game.thumbnail;
-        image.alt = `${game.title} game artwork`;
+        image.src = game.thumbnail || "";
+        image.alt = game.title
+            ? `${game.title} game artwork`
+            : "Game artwork";
         image.loading = "lazy";
+
+        image.addEventListener("error", () => {
+            image.hidden = true;
+        });
 
         const content = document.createElement("div");
         content.className = "game-card-content";
 
         const title = document.createElement("h3");
-        title.textContent = game.title;
+        title.textContent = game.title || "Untitled game";
 
         const genre = document.createElement("p");
         genre.textContent = `Genre: ${game.genre || "Not listed"}`;
@@ -91,8 +117,8 @@ function displayGames() {
             game.short_description || "No description available.";
 
         const gameLink = document.createElement("a");
-        gameLink.href = game.game_url;
-        gameLink.textContent = "View game";
+        gameLink.href = game.game_url || "https://www.freetogame.com/";
+        gameLink.textContent = "View Game";
         gameLink.target = "_blank";
         gameLink.rel = "noopener noreferrer";
 
@@ -104,10 +130,12 @@ function displayGames() {
     gameList.appendChild(fragment);
 }
 
-// Search the games already loaded from the API.
-searchInput.addEventListener("input", displayGames);
+// Search while the visitor types.
+searchInput.addEventListener("input", () => {
+    displayGames();
+});
 
-// Load a new group of games when a genre button is clicked.
+// Change the genre when a button is clicked.
 genreButtons.forEach((button) => {
     button.addEventListener("click", () => {
         selectedGenre = button.dataset.genre;
@@ -118,11 +146,17 @@ genreButtons.forEach((button) => {
 
         button.classList.add("active");
         searchInput.value = "";
+
         loadGames(selectedGenre);
     });
 });
 
-// Check the contact form before showing a confirmation.
+// Try loading the games again if the API request fails.
+retryButton.addEventListener("click", () => {
+    loadGames(selectedGenre);
+});
+
+// Validate the contact form.
 const contactForm = document.getElementById("contact-form");
 const formMessage = document.getElementById("form-message");
 
@@ -135,10 +169,10 @@ contactForm.addEventListener("submit", (event) => {
     }
 
     formMessage.textContent =
-        "Thanks for your message! This demo form does not send messages yet.";
+        "Thank you! Your form passed validation. Messages are not sent or stored by this demo.";
 
     contactForm.reset();
 });
 
-// Start the website by loading games.
+// Load the games when the website opens.
 loadGames();
