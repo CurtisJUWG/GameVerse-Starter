@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GameVerse helps you discover free-to-play video games by genre.">
+    <title>GameVerse | Find Your Next Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="#">GameVerse</a>
+
+        <nav aria-label="Main navigation">
+            <a href="#games">Games</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="about">
+            <p class="eyebrow">YOUR NEXT ADVENTURE STARTS HERE</p>
+            <h1>Find a game worth playing.</h1>
+            <p>Explore free-to-play games and find something new.</p>
+            <a class="hero-link" href="#games">Explore games</a>
+        </section>
+
+        <section class="games-section" id="games">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">THE GAME LIBRARY</p>
+                    <h2>Browse games</h2>
+                </div>
+                <p id="game-count" aria-live="polite"></p>
+            </div>
+
+            <label class="search-label" for="search-input">Search games</label>
+            <input
+                type="search"
+                id="search-input"
+                placeholder="Search by game title..."
+            >
+
+            <div class="genre-list" aria-label="Filter games by genre">
+                <button class="genre-button active" data-genre="all">All</button>
+                <button class="genre-button" data-genre="mmorpg">MMORPG</button>
+                <button class="genre-button" data-genre="shooter">Shooter</button>
+                <button class="genre-button" data-genre="strategy">Strategy</button>
+                <button class="genre-button" data-genre="racing">Racing</button>
+                <button class="genre-button" data-genre="sports">Sports</button>
+                <button class="genre-button" data-genre="fighting">Fighting</button>
+                <button class="genre-button" data-genre="horror">Horror</button>
+            </div>
+
+            <p id="status-message" class="status-message" role="status">
+                Loading games...
+            </p>
+
+            <div id="game-list" class="game-grid"></div>
+        </section>
+
+        <section class="contact-section" id="contact">
+            <p class="eyebrow">GET IN TOUCH</p>
+            <h2>Contact GameVerse</h2>
+            <p>Have a suggestion? Send a message.</p>
+
+            <form id="contact-form">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required minlength="2">
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="4" required minlength="10"></textarea>
+
+                <button type="submit">Send message</button>
+                <p id="form-message" role="status"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>GameVerse &copy; 2026</p>
+        <p>Game information provided by
+            <a href="https://www.freetogame.com/" target="_blank" rel="noopener noreferrer">FreeToGame</a>.
+        </p>
+    </footer>
+</body>
+</html>
