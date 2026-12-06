@@ -1,4 +1,4 @@
-
+console.log("GameVerse JavaScript is working!");
 const API_BASE = "https://www.freetogame.com/api/games";
 
 const gameList = document.getElementById("game-list");
